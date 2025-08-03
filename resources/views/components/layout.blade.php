@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
@@ -13,9 +13,13 @@
     <!-- Include Google Fonts: Geist -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
 
-    {{-- <!-- Font Awesome -->
+    <!-- Leaflet.js CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Font Awesome -->
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
@@ -27,29 +31,29 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        geist: ['Geist'],
+                        geist: ['Geist Mono'],
                     }
                 }
             }
         }
-    </script> --}}
+    </script>
 
     <style>
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Geist';
+            background: url("images/bg-home.png") no-repeat center center fixed;
+            font-family: 'Geist Mono';
         }
+        /* .text-shadow-gray {
+            text-shadow: 0px 2px 0px gray;
+        } */
     </style>
 </head>
 
 <body>
-    @include('components.navbar')
-
     <!-- Main Content -->
     <main class="container mx-auto px-4 py-8">
         {{ $slot }}
     </main>
-
-    @include('components.footer')
 </body>
 </html>
