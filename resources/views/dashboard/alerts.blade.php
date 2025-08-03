@@ -1,5 +1,5 @@
 <x-layout>
-    <div>
+    <div class="bg-white p-10 rounded-xl">
         @if (!empty($data) && isset($data['within_range']) && isset($data['distance']))
             @if ($data['within_range'])
                 <p style="color: green;"> Delivery is within {{ $data['distance'] }} meters!</p>
